@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#244d3d">
+    <meta name="description" content="A thoughtful household budget book. Plan your month, tend your goals, and make room for what matters.">
+    <title>Hearthbook — Your household, in balance</title>
+    <link rel="icon" href="./hearth.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles/base.css">
+    <link rel="stylesheet" href="./styles/layout.css">
+    <link rel="stylesheet" href="./styles/components.css">
+    <link rel="stylesheet" href="./styles/charts.css">
+    <link rel="stylesheet" href="./styles/dark.css">
+    <script type="module" src="./main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <aside class="sidebar" id="sidebar" aria-label="Household navigation"></aside>
+    <div class="workspace">
+      <header class="topbar" id="topbar"></header>
+      <main id="main" tabindex="-1"></main>
+      <footer class="page-footer"><span>Made for the life you’re building.</span><span>Illustrative household · Stored on this device</span></footer>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Main navigation"></nav>
+    <dialog id="transaction-dialog" aria-labelledby="transaction-title"></dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <noscript><p class="noscript">Hearthbook needs JavaScript to calculate your budget. Please enable it to use this private, offline household budget book.</p></noscript>
+  </body>
+</html>

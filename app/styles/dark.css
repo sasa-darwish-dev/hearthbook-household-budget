@@ -1,0 +1,58 @@
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #19251f;
+  --surface: #223027;
+  --sidebar: #1d2b22;
+  --ink: #e6ebdc;
+  --muted: #b3bdab;
+  --green: #a6c29a;
+  --green-deep: #355b43;
+  --green-soft: #304332;
+  --terracotta: #e0a18b;
+  --ochre: #ccaf6b;
+  --line: #43503f;
+  --soft-line: #354332;
+}
+[data-theme='dark'] .brand img,
+[data-theme='dark'] .mobile-brand img { filter: brightness(0) saturate(100%) invert(85%) sepia(8%) saturate(473%) hue-rotate(42deg); }
+[data-theme='dark'] .household-avatar { background: #394c35; }
+[data-theme='dark'] .nav-link.active { background: #354a35; color: #e6ebdc; }
+[data-theme='dark'] .sidebar-note .icon { color: #a7b694; }
+[data-theme='dark'] .month-note { background: #2e402d; border-color: #4d6142; }
+[data-theme='dark'] .month-note p { color: #becbae; }
+[data-theme='dark'] .note-mark { border-color: #6b7e5f; }
+[data-theme='dark'] .summary-card.highlight { background: #355b43; border-color: #54734b; }
+[data-theme='dark'] .metric-symbol.ochre { color: #d4b97b; }
+[data-theme='dark'] .date-chip { background: #34402e; }
+[data-theme='dark'] .insight-panel,
+[data-theme='dark'] .benchmark-intro,
+[data-theme='dark'] .worked-example { background: #34392a; border-color: #53573e; }
+[data-theme='dark'] .ledger-totals { background: #2c3c2b; }
+[data-theme='dark'] tbody tr:hover { background: #afc29c08; }
+[data-theme='dark'] .assignment-banner { border-color: #4d6342; }
+[data-theme='dark'] .over-budget { border-color: #a8785f; }
+[data-theme='dark'] .calendar-bill { background: #503c2c; }
+[data-theme='dark'] .calendar-bill.is-paid { background: #304332; }
+[data-theme='dark'] .bill-checkbox { border-color: #96a288; }
+[data-theme='dark'] .bill-checkbox.checked { border-color: #5c7750; }
+[data-theme='dark'] .today .day-number { background: #b6caaa; color: #1d3020; }
+[data-theme='dark'] .goal-art-0 { background: #354832; color: #bfd0af; }
+[data-theme='dark'] .goal-art-1 { background: #4b412b; color: #ddc68c; }
+[data-theme='dark'] .goal-art-2 { background: #3c3a49; color: #c8c0dc; }
+[data-theme='dark'] .goal-art-3 { background: #4e3c30; color: #e5b49a; }
+[data-theme='dark'] .bar-income,
+[data-theme='dark'] .income-key,
+[data-theme='dark'] .household-bar { background: #9ab58b; }
+[data-theme='dark'] .bar-spent,
+[data-theme='dark'] .spent-key { background: #d3987d; }
+[data-theme='dark'] .bar-saved,
+[data-theme='dark'] .saved-key,
+[data-theme='dark'] .national-bar { background: #c8ac69; }
+[data-theme='dark'] .line-chart .chart-series:first-of-type { color: #a6c29a; }
+[data-theme='dark'] .line-chart .chart-series:nth-of-type(2) { color: #e0a18b; }
+[data-theme='dark'] .interest-gap .chart-series:first-of-type { color: #e0a18b; }
+[data-theme='dark'] .horizontal-row .progress > span { background: #a6c29a !important; }
+[data-theme='dark'] .mobile-nav .active { color: #e6ebdc; }
+[data-theme='dark'] input[type='range'] { accent-color: #a6c29a; }
+[data-theme='dark'] .primary:hover { background: #466e50; }
+[data-theme='dark'] .toast { background: #355b43; }
