@@ -8,6 +8,10 @@ const views = {
   reports: () => import('./views/reports.js'),
   benchmarks: () => import('./views/benchmarks.js'),
   guide: () => import('./views/guide.js'),
+  forecast: () => import('./views/forecast.js'),
+  networth: () => import('./views/networth.js'),
+  paycheck: () => import('./views/paycheck.js'),
+  settings: () => import('./views/settings.js'),
 };
 const loadedViews = new Map();
 let renderSequence = 0;

@@ -3,6 +3,10 @@ export function escapeHtml(value) {
 }
 
 const paths = {
+  forecast: '<path d="M3 3v18h18M5 15l5-5 4 3 7-9M16 4h5v5"/>',
+  networth: '<path d="M3 21h18M5 21V11h4v10m2 0V6h4v15m2 0V3h4v18"/>',
+  paycheck: '<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 10h18m-6 5h3M7 3v4"/>',
+  settings: '<path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3" fill="var(--surface)"/><circle cx="15" cy="17" r="3" fill="var(--surface)"/>',
   overview: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
   transactions: '<path d="M4 7h15m-4-4 4 4-4 4M20 17H5m4-4-4 4 4 4"/>',
   budget: '<rect x="3" y="5" width="18" height="15" rx="2"/><path d="m3 6 9 7 9-7M8 3h8"/>',

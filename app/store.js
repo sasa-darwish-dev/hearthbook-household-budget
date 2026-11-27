@@ -48,6 +48,11 @@ if ((state.sampleRevision || 1) < 2) {
 export const getState = () => state;
 export const isPersistent = () => storageAvailable;
 
+export function replaceState(next) {
+  state = next;
+  saveState();
+}
+
 export function saveState() {
   try {
     localStorage.setItem(storageKey, JSON.stringify(state));
@@ -121,7 +126,7 @@ export function removeTransaction(id) {
   const transaction = state.transactions.find(row => row.id === id);
   if (!transaction) return;
   if (transaction.billId) state.paid[`${transaction.date.slice(0, 7)}:${transaction.billId}`] = false;
-  if (transaction.goalContribution) {
+  if (transaction.goalId) {
     const goal = state.goals.find(item => item.id === transaction.goalId);
     if (goal) goal.saved = Math.max(0, goal.saved - transaction.amount);
   }

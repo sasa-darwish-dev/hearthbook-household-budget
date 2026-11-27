@@ -126,6 +126,11 @@ export function createSampleState(sampleRevision = 2) {
     month: '2026-11',
     currency: 'USD',
     theme: 'light',
+    householdName: 'The Morgan household',
+    cushion: 1000,
+    assets: { checking: 3860, savings: 27240, retirement: 68400, car: 14800, homeEquity: 0 },
+    rules: [],
+    allocations: {},
     transactions,
     paid,
     goals: goals.map(goal => ({

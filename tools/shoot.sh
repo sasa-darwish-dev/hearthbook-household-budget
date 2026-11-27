@@ -65,6 +65,6 @@ fi
 # A fresh set keeps the cover first and satisfies the submission's image limit.
 rm -f screenshots/*
 capture_view 1-overview.jpg 1280,800 '#/'
-capture_view 2-budget.jpg 1280,800 '#/budget'
-capture_view 3-debt.jpg 1280,800 '#/debt'
+capture_view 2-forecast.jpg 1280,800 '#/forecast'
+capture_view 3-networth.jpg 1280,800 '#/networth'
 capture_view 4-phone.jpg 390,844 '#/'

@@ -1,7 +1,8 @@
 import { months } from '../data/sample.js';
 import { getState, totals, categoryTotals, monthBills, toggleBill, referenceDay } from '../store.js';
 import { money, monthName, percent, dateLabel } from '../money.js';
-import { icon, progress, heading, panelTitle, toast } from '../lib/ui.js';
+import { icon, progress, heading, panelTitle, toast, escapeHtml } from '../lib/ui.js';
+import { overviewAlerts } from '../lib/overview-alerts.js';
 import { cashFlowBars } from '../charts/bars.js';
 import { spendingDonut } from '../charts/donut.js';
 
@@ -20,13 +21,14 @@ export function render() {
   const dining = categories.find(category => category.id === 'dining');
   const diningLimit = state.budgets[state.month].dining;
   const monthShort = monthName(state.month, true);
-  return `${heading('THE BIG PICTURE', `${monthName(state.month).split(' ')[0]}, at a glance.`, `The Morgan household · Through ${monthShort} ${referenceDay()} · Two incomes, one team.`, `<button class="button primary" data-add-transaction>${icon('plus')} Add transaction</button>`)}
+  return `${heading('THE BIG PICTURE', `${monthName(state.month).split(' ')[0]}, at a glance.`, `${escapeHtml(state.householdName || 'The Morgan household')} · Through ${monthShort} ${referenceDay()} · Two incomes, one team.`, `<button class="button primary" data-add-transaction>${icon('plus')} Add transaction</button>`)}
     <section class="summary-grid" aria-label="Month summary">
       <article class="summary-card"><div class="summary-label">Household income<span class="metric-symbol">↙</span></div><strong>${money(summary.income)}</strong><span class="metric-note">Two incomes. One team.</span></article>
       <article class="summary-card"><div class="summary-label">Spent this month<span class="metric-symbol terracotta">↗</span></div><strong>${money(summary.spent)}</strong><span class="metric-note">${percent(summary.income ? summary.spent / summary.income * 100 : 0)} of household income</span></article>
       <article class="summary-card"><div class="summary-label">Tucked away<span class="metric-symbol ochre">↟</span></div><strong>${money(summary.saved)}</strong><span class="metric-note">${percent(summary.rate)} savings rate</span></article>
       <article class="summary-card highlight"><div class="summary-label">Left to spend${icon('check')}</div><strong>${money(summary.left)}</strong><span class="metric-note">After spending & savings</span></article>
     </section>
+    ${overviewAlerts()}
     <div class="overview-main-grid"><section class="panel cash-panel">${panelTitle('The ebb & flow', 'Income, spending & savings · figures below show spending.', '<span class="period-label">LAST 6 MONTHS</span>')}${cashFlowBars(months.map(month => ({ month, ...totals(month) })))}<div class="chart-legend"><span><i class="income-key"></i>Income</span><span><i class="spent-key"></i>Spent</span><span><i class="saved-key"></i>Saved</span></div></section>
     <section class="panel">${panelTitle('Where it all goes', `${monthName(state.month).split(' ')[0]} spending, by envelope.`, '<a class="text-link" href="#/budget" aria-label="View budget envelopes">View budget ↗</a>')}${spendingDonut(spending)}</section></div>
     <div class="overview-bottom-grid"><section class="panel">${panelTitle('Coming up next', `${upcoming.length} unpaid ${upcoming.length === 1 ? 'bill' : 'bills'} this month`, '<a class="text-link" href="#/bills">All bills ↗</a>')}
