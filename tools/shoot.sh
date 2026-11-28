@@ -50,6 +50,10 @@ capture_view() {
     exit 1
   fi
   convert "$capture_directory/frame.png" -quality 80 "screenshots/$image_name"
+  image_bytes=$(wc -c < "screenshots/$image_name")
+  if [ "$image_bytes" -gt 256000 ]; then
+    convert "$capture_directory/frame.png" -quality 65 "screenshots/$image_name"
+  fi
   printf 'Captured screenshots/%s (%s).\n' "$image_name" "$viewport"
 }
 
@@ -64,7 +68,7 @@ fi
 
 # A fresh set keeps the cover first and satisfies the submission's image limit.
 rm -f screenshots/*
-capture_view 1-overview.jpg 1280,800 '#/'
-capture_view 2-forecast.jpg 1280,800 '#/forecast'
-capture_view 3-networth.jpg 1280,800 '#/networth'
-capture_view 4-phone.jpg 390,844 '#/'
+capture_view 1-overview.jpg 1280,1500 '#/'
+capture_view 2-forecast.jpg 1280,1500 '#/forecast'
+capture_view 3-networth.jpg 1280,1500 '#/networth'
+capture_view 4-phone.jpg 390,1300 '#/'
